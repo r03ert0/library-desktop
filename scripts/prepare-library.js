@@ -13,7 +13,8 @@ const FILES = [
   "index.html", "list.html", "viewer.html",
   "index.js", "list.js", "viewer.js", "books_vr.js", "room.js", "planes.js",
   "move.js", "teleport.js", "tractor.js", "ARButton.js",
-  "panel.js", "keyboard_vr.js", "toolbox.js", "sections_vr.js", "selection.js",
+  "panel.js", "keyboard_vr.js", "toolbox.js", "sections_vr.js", "selection.js", "presence_vr.js", "align_vr.js",
+  "hosts.html", "hosts.js", "hosts_page.js",
   "style.css", "viewer.css", "viewer-theme.css", "viewer-frame.css"
 ];
 const DIRS = [
