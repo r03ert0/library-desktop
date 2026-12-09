@@ -33,4 +33,21 @@ Books opened from the list (`window.open`) open in a new window of the app. Link
 
 The identifier `io.github.r03ert0.library` and the icons are placeholders. The app is not signed or notarized.
 
+## Adding books by drag and drop
+
+Book files dropped on the window are added by reference (the list page sends their paths to the local server; nothing is copied). The page is a remote page (the sidecar's `http://127.0.0.1:<port>`), so it needs the Tauri event API: `app.withGlobalTauri` is `true` in `tauri.conf.json`, and `capabilities/default.json` gives the `main` window `core:event:allow-listen` and `core:event:allow-unlisten` for `http://127.0.0.1:*`. The window keeps Tauri's default `dragDropEnabled`, which delivers the file paths in `tauri://drag-drop`. Not tested in the built app. The **Add books** button works without any of this.
+
+## Sharing the library from the app (host mode)
+
+The sidecar is the same `server.js` as `library-vr`, so the app can be the **host** of a hub (see `library-vr/Readme.md`: hub, host and tokens). The shell starts the sidecar with the environment it inherits, so launch the app from a terminal with the variables set:
+
+    HUB_URL=https://library.example.org HOST_NAME="My laptop" open -n src-tauri/target/release/bundle/macos/mylibrary.app
+
+(With `open` the variables must be set through `open --env HUB_URL=... --env HOST_NAME=...`; an app opened from Finder has none, so it stays a purely local library.)
+
+- Books are managed on the app's side only (list page for editing and removing, `import_tsv.js` for importing). The hub cannot add, edit or remove books.
+- The host key is created in `~/.library/host-key.json` on first use, and the invitation tokens are made with `node tokens-cli.js` from the library folder (`src/library`), with the same `MONGO_URL` and `MONGO_DB_NAME` as the app.
+- The books are visible on the hub only while the app is running.
+- Not tested yet: host mode was checked with `library-vr` run directly, not from the built app.
+
 `package-lock.json` is the valid lockfile (`yarn.lock` is from the Electron setup and is not used).
