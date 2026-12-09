@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>mylibrary</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; margin: 2em; color: #222; }
+    @media (prefers-color-scheme: dark) { body { background: #1e1e1e; color: #ddd; } }
+    #error { display: none; }
+    pre { background: rgba(128, 128, 128, 0.15); padding: 1em; overflow: auto; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <p id="starting">Starting the library...</p>
+  <div id="error">
+    <h2>The library server did not start</h2>
+    <p id="reason"></p>
+    <p>Last lines of its log:</p>
+    <pre id="log"></pre>
+    <p>Check that MongoDB is running on 127.0.0.1:27017, then quit and start the app again.</p>
+  </div>
+  <script>
+    // called by the Rust side (src-tauri/src/lib.rs) when the sidecar fails to start
+    function showError(reason, log) {
+      document.getElementById("starting").style.display = "none";
+      document.getElementById("error").style.display = "block";
+      document.getElementById("reason").textContent = reason;
+      document.getElementById("log").textContent = log || "(no output)";
+    }
+  </script>
+</body>
+</html>

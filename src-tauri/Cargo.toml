@@ -1,0 +1,17 @@
+[package]
+name = "mylibrary"
+version = "1.0.0"
+description = "My VR Library"
+authors = ["r03ert0"]
+edition = "2021"
+
+[lib]
+name = "mylibrary_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json = "1"

@@ -3,12 +3,13 @@
     "productName": "mylibrary",
     "version": "1.0.0",
     "description": "My VR Library",
-    "main": "src/main.js",
     "scripts": {
-        "start": "electron-forge start",
-        "package": "electron-forge package",
-        "make": "electron-forge make",
-        "publish": "electron-forge publish",
+        "prepare:library": "node scripts/prepare-library.js",
+        "prepare:sidecar": "node scripts/build-sidecar.js",
+        "prepare:all": "npm run prepare:library && npm run prepare:sidecar",
+        "tauri": "tauri",
+        "dev": "npm run prepare:all && tauri dev",
+        "build": "npm run prepare:all && tauri build --bundles app",
         "lint": "echo \"No linting configured\""
     },
     "keywords": [],
@@ -17,24 +18,14 @@
         "email": "robertotoro@gmail.com"
     },
     "license": "MIT",
-    "config": {
-        "forge": "./forge.config.js"
-    },
     "dependencies": {
-        "electron-squirrel-startup": "^1.0.0",
-        "axios": "^0.24.0",
+        "axios": "^0.23.0",
         "live-server": "github:r03ert0/live-server",
-        "monk": "^7.3.4",
-        "request": "^2.88.2",
-        "three": "^0.126.1"
+        "mongodb": "^7.10.0"
     },
     "devDependencies": {
-        "@electron-forge/cli": "^6.0.0-beta.61",
-        "@electron-forge/maker-deb": "^6.0.0-beta.61",
-        "@electron-forge/maker-rpm": "^6.0.0-beta.61",
-        "@electron-forge/maker-squirrel": "^6.0.0-beta.61",
-        "@electron-forge/maker-zip": "^6.0.0-beta.61",
-        "electron": "16.0.5",
+        "@tauri-apps/cli": "^2",
+        "esbuild": "^0.25.0",
         "eslint-config-naat": "github:neuroanatomy/eslint-config-naat"
     }
 }
