@@ -7,17 +7,26 @@
 //   MONGO_URL, MONGO_DB_NAME (optional, as for library-vr)
 // The server itself is library-vr's server.js, copied here at build time.
 
-const {startServer} = require("./server.js");
+// identify.js starts this executable again to read one book file (ISBNs, DOIs) in a separate, limited process
+if (process.env.LIBRARY_ROLE === "identify-worker") {
+  require("./identify_worker.js");
+} else {
+  startSidecar();
+}
 
-startServer({
-  host: process.env.HOST || "127.0.0.1",
-  port: Number(process.env.PORT),
-  root: process.env.LIBRARY_ROOT,
-  noBrowser: true
-});
+function startSidecar() {
+  const {startServer} = require("./server.js");
 
-// The shell keeps our stdin open. If it closes, the shell is gone (it may have
-// crashed): do not stay behind holding the port.
-process.stdin.on("end", () => process.exit(0));
-process.stdin.on("error", () => process.exit(0));
-process.stdin.resume();
+  startServer({
+    host: process.env.HOST || "127.0.0.1",
+    port: Number(process.env.PORT),
+    root: process.env.LIBRARY_ROOT,
+    noBrowser: true
+  });
+
+  // The shell keeps our stdin open. If it closes, the shell is gone (it may have
+  // crashed): do not stay behind holding the port.
+  process.stdin.on("end", () => process.exit(0));
+  process.stdin.on("error", () => process.exit(0));
+  process.stdin.resume();
+}

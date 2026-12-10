@@ -39,6 +39,7 @@ const copyWithDeps = (file) => {
   }
 };
 copyWithDeps("server.js");
+copyWithDeps("identify_worker.js"); // run by entry.js when the server starts itself as the file reader
 fs.copyFileSync(path.join(root, "sidecar", "entry.js"), path.join(srcDir, "entry.js"));
 console.log("Server files:", [...copied].join(", "));
 
@@ -71,8 +72,8 @@ const bundleIt = () => esbuild.build({
   format: "cjs",
   target: "node22",
   outfile: bundle,
-  // optional or unused dependencies of live-server and mongodb, never loaded at runtime (checked by running the sidecar)
-  external: ["fsevents", "emitter", "passport", "http-proxy", "kerberos", "@mongodb-js/zstd", "@aws-sdk/credential-providers", "gcp-metadata", "snappy", "socks", "mongodb-client-encryption"],
+  // optional or unused dependencies of live-server, mongodb and pdfjs-dist (canvas: drawing pages, not needed for text), never loaded at runtime (checked by running the sidecar)
+  external: ["fsevents", "canvas", "emitter", "passport", "http-proxy", "kerberos", "@mongodb-js/zstd", "@aws-sdk/credential-providers", "gcp-metadata", "snappy", "socks", "mongodb-client-encryption"],
   logLevel: "warning"
 });
 
