@@ -26,7 +26,7 @@ const DIRS = [
 ];
 
 // Never copied, whatever the folder contains
-const isPrivate = (name) => (/\.pem$/i).test(name) || name.startsWith(".") || name.startsWith("my_book") || (/^\.?env/i).test(name);
+const isPrivate = (name) => (/\.pem$/i).test(name) || name.startsWith(".") || name.startsWith("my_book") || (/^\.env(\.|$)/i).test(name);
 const filter = (src) => !isPrivate(path.basename(src));
 
 console.log("Library source:", libraryDir);
