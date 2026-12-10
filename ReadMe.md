@@ -39,15 +39,14 @@ Book files dropped on the window are added by reference (the list page sends the
 
 ## Sharing the library from the app (host mode)
 
-The sidecar is the same `server.js` as `library-vr`, so the app can be the **host** of a hub (see `library-vr/Readme.md`: hub, host and tokens). The shell starts the sidecar with the environment it inherits, so launch the app from a terminal with the variables set:
+The sidecar is the same `server.js` as `library-vr`, so the app can be the **host** of a hub (see `library-vr/Readme.md`: hub, host and tokens). To make the app a host, write `~/.library/config.json`:
 
-    HUB_URL=https://library.example.org HOST_NAME="My laptop" open -n src-tauri/target/release/bundle/macos/mylibrary.app
+    {"hubUrl": "https://library.example.org", "hostName": "My laptop", "hostListed": false}
 
-(With `open` the variables must be set through `open --env HUB_URL=... --env HOST_NAME=...`; an app opened from Finder has none, so it stays a purely local library.)
+Only `hubUrl` is required. `hostName` defaults to the computer's name, `hostListed: true` lists the host on the hub's `/hosts` page. The file is read when the app starts, so quit and reopen the app after changing it. Without the file (or without `hubUrl`) the app is a purely local library. The environment variables `HUB_URL`, `HOST_NAME` and `HOST_LISTED` win over the file (e.g. `open -n --env HUB_URL=... mylibrary.app`), and `LIBRARY_CONFIG` points to another file. The file is read by the app only, not by `library-vr`'s `npm start`: do not run both as hosts at the same time, they share the host key and would keep replacing each other's connection on the hub.
 
 - Books are managed on the app's side only (list page for editing and removing, `import_tsv.js` for importing). The hub cannot add, edit or remove books.
 - The host key is created in `~/.library/host-key.json` on first use, and the invitation tokens are made with `node tokens-cli.js` from the library folder (`src/library`), with the same `MONGO_URL` and `MONGO_DB_NAME` as the app.
 - The books are visible on the hub only while the app is running.
-- Not tested yet: host mode was checked with `library-vr` run directly, not from the built app.
 
 `package-lock.json` is the valid lockfile (`yarn.lock` is from the Electron setup and is not used).
